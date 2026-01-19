@@ -20,34 +20,29 @@
 
 ## Архитектура и структура пакетов
 
-Код разнесён по пакетам, чтобы разделить ответственность:
-
-- `ru.yandex.practicum` — точка входа приложения (wiring/composition root)
-- `ru.yandex.practicum.config` — загрузка и валидация `config.json`
-- `ru.yandex.practicum.crypto` — HMAC-SHA256 и base64url-кодек
-- `ru.yandex.practicum.http` — единый механизм ошибок и JSON-ответы
-- `ru.yandex.practicum.logging` — логирование в файл без утечек секрета/данных
-- `ru.yandex.practicum.cli` — CLI утилиты
-
-Пример структуры:
+Код разделён по зонам ответственности:
 
 ```
 src/
   ru/yandex/practicum/
-    ServerHMAC.java
+    ServerHMAC.java              // entrypoint, wiring
   ru/yandex/practicum/config/
-    Config.java
+    Config.java                  // загрузка и валидация config.json
   ru/yandex/practicum/crypto/
-    HmacService.java
-    Codec.java
+    HmacService.java             // HMAC-SHA256
+    Codec.java                   // base64url encode/decode
   ru/yandex/practicum/http/
     ApiError.java
     ApiException.java
-    ErrorUtil.java
+    ErrorUtil.java               // единый механизм ошибок
+  ru/yandex/practicum/http/handlers/
+    BaseHandler.java             // общая HTTP-логика
+    SignHmacHandler.java         // POST /sign
+    VerifyHmacHandler.java       // POST /verify
   ru/yandex/practicum/logging/
-    AppLogger.java
+    AppLogger.java               // file logging
   ru/yandex/practicum/cli/
-    RotateSecretCli.java
+    RotateSecretCli.java         // CLI rotate-secret
 ```
 
 ---
